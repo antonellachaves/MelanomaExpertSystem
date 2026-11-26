@@ -97,7 +97,7 @@ then
 end
 
 
-// INF-03: Identify scenario for SLNB consideration
+ // INF-03: Identify scenario for SLNB consideration
 rule "INF-03 - Identify SLNB consideration criteria"
     salience 5900
 when
@@ -105,6 +105,17 @@ when
         $id : patientId,
         $tumor : primaryTumor,
         $context : clinicalContext
+    )
+
+    MelanomaClassification(
+        patientId == $id,
+        stage in (
+            MelanomaStage.IA,
+            MelanomaStage.IB,
+            MelanomaStage.IIA,
+            MelanomaStage.IIB,
+            MelanomaStage.IIC
+        )
     )
 
     eval(
@@ -130,8 +141,8 @@ then
     insert(new ClinicalFinding(
         $id,
         "SLNB_CRITERIA_MET",
-        "The invasive melanoma has a Breslow "
-        + "thickness of at least 1.0 mm, "
+        "The patient has localized invasive melanoma "
+        + "with a Breslow thickness of at least 1.0 mm, "
         + "no clinically suspicious regional nodes "
         + "are reported, and SLNB has not been "
         + "performed. Clinical eligibility and "
@@ -144,6 +155,7 @@ then
         + " -> INF-03: SLNB consideration"
     );
 end
+
 
 
 // INF-04: Identify advanced staging assessment scenario
