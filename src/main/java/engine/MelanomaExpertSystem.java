@@ -11,7 +11,7 @@ import model.ClinicalFinding;
 import org.kie.api.KieServices;
 import org.kie.api.runtime.KieContainer;
 import org.kie.api.runtime.KieSession;
- //engine.MelanomaExpertSystem.java se encarga de ejecutar las reglas.
+ //engine.MelanomaExpertSystem.java execute rules.
 public class MelanomaExpertSystem {
 
     private final KieContainer kieContainer;
@@ -49,7 +49,7 @@ public class MelanomaExpertSystem {
          KieSession kieSession =
                  kieContainer.newKieSession();
 
-         //Cada llamada a classify() comienza con una clasificación vacía y una sesión nueva. Así evitamos que queden resultados anteriores dentro de la sesión de reglas.
+         //Each call to classify() starts a new classification empty, avoiding previous results for the rules.
 
          try {
 
